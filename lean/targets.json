@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-015015-962B-CioniFerrariSmithPopStackSimple",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each nonnegative integer $n$, let $a_n$ be the number of simple permutations of size $n$ that can be sorted into increasing order by two parallel pop stacks with a bypass operation. Prove the conjectured enumeration\n\n$$a_0=a_1=1,\\qquad a_2=2,\\qquad a_n=\\begin{cases}F_{2n-5}-1,&n\\ge 3\\text{ odd},\\\\ F_{2n-5},&n>3\\text{ even}.\\end{cases}$$",
+          "title": "Cioni–Ferrari–Smith conjecture on simple permutations sortable by two parallel pop stacks with bypass",
+          "value": "The formula gives the exact number of simple permutations in the two-parallel-pop-stack sorting class at every length, including the odd-length correction to the Fibonacci count."
+        },
+        "zh": {
+          "statement": "对每个非负整数 $n$，令 $a_n$ 为长度为 $n$、可由带旁路的两个并行弹出栈排成递增顺序的简单排列的个数。证明如下计数猜想：\n\n$$a_0=a_1=1,\\qquad a_2=2,\\qquad a_n=\\begin{cases}F_{2n-5}-1,&n\\ge 3\\text{ 为奇数},\\\\ F_{2n-5},&n>3\\text{ 为偶数}.\\end{cases}$$",
+          "title": "Cioni–Ferrari–Smith 猜想：带旁路的两个并行弹出栈可排序的简单排列计数",
+          "value": "该公式给出两个并行弹出栈可排序类在每个长度上的简单排列精确计数，并刻画奇数长度相对于斐波那契数的修正。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Lapo Cioni",
+          "Luca Ferrari",
+          "Rebecca Smith"
+        ],
+        "locator": "§9.2, unnumbered Conjecture, printed and PDF pp. 27–28, beginning “Let an be the number of simple permutations of size n”. The statement explicitly specifies two pop stacks in parallel with bypass. The sortable class is established in §8, Propositions 8.1 and 8.2 (pp. 22 and 24).",
+        "path": "README.md",
+        "prior_credit": "Cioni, Ferrari and Smith establish the sortable permutation class in Propositions 8.1 and 8.2 and pose the enumeration conjecture in §9.2 of arXiv:2503.08285v1.",
+        "revision": "41013b3bff9a85e0795b499a2439f5c4ffdb1007",
+        "sha256": "9b4483ce693cb858bb635dc31f967bac18ba7133c71f3455e81109ab5d0e37d8"
+      },
+      "state": "preparing",
+      "target_digest": "472bf859cac02b75e96200568ccd272d6ce50f173a1574edffd8c313225ed928"
+    }
+  }
 }
