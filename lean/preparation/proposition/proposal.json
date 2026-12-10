@@ -1,0 +1,113 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A permutation of size $n$ is a one-line permutation of $\\{1,\\ldots,n\\}$, with the empty permutation allowed at $n=0$.",
+      "id": "permutation-domain",
+      "lean_fragment": "def CioniFerrariSmithPopStack.simples (n : ℕ) : Set (List ℕ) :=\n  {p | p.Perm (List.range' 1 n) ∧ CioniFerrariSmithPopStack.InC p ∧\n    CioniFerrariSmithPopStack.IsSimple p}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A pattern occurs when a subsequence has the same relative order as that pattern.",
+      "id": "classical-containment",
+      "lean_fragment": "def CioniFerrariSmithPopStack.Occurs (σ p : List ℕ) : Prop :=\n  ∃ x : ℕ → ℕ,\n    (∀ i, 1 ≤ i → i < σ.length → x i < x (i + 1)) ∧\n    (∀ i, 1 ≤ i → i ≤ σ.length → x i ∈ p) ∧\n    (σ.map x).Sublist p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A permutation is simple if no contiguous block of length $\\ell$ with $2\\le \\ell<n$ has a set of $\\ell$ consecutive integer values.",
+      "id": "proper-interval-simplicity",
+      "lean_fragment": "def CioniFerrariSmithPopStack.IsSimple (p : List ℕ) : Prop :=\n  ∀ i len m, 2 ≤ len → len < p.length → i + len ≤ p.length →\n    ¬ ((p.drop i).take len).Perm (List.range' m len)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A pop stack releases its entire contents in one pop operation, and a bypass sends an input entry directly to the output. Propositions 8.1 and 8.2 of the cited paper characterize the permutations sortable by the two parallel pop stacks with bypass as the class\n\n$$C=\\operatorname{Av}(2341,25314,42513,42531,45213,45231,52314,642135,642153).$$\n\nHere $\\operatorname{Av}$ denotes simultaneous avoidance of every listed pattern.",
+      "id": "sortable-class",
+      "lean_fragment": "def CioniFerrariSmithPopStack.basis : List (List ℕ) :=\n  [[2, 3, 4, 1], [2, 5, 3, 1, 4], [4, 2, 5, 1, 3], [4, 2, 5, 3, 1], [4, 5, 2, 1, 3],\n    [4, 5, 2, 3, 1], [5, 2, 3, 1, 4], [6, 4, 2, 1, 3, 5], [6, 4, 2, 1, 5, 3]]\n\ndef CioniFerrariSmithPopStack.InC (p : List ℕ) : Prop :=\n  ∀ σ ∈ CioniFerrariSmithPopStack.basis, ¬ CioniFerrariSmithPopStack.Occurs σ p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Fibonacci numbers satisfy $F_0=0$, $F_1=1$ and $F_{j+2}=F_{j+1}+F_j$ for $j\\ge 0$.",
+      "id": "fibonacci-indexing",
+      "lean_fragment": "    ∀ n : ℕ, 3 ≤ n →\n      (CioniFerrariSmithPopStack.simples n).ncard = Nat.fib (2 * n - 5) - n % 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each nonnegative integer $n$, let $a_n$ be the number of simple permutations of size $n$ that can be sorted into increasing order by two parallel pop stacks with a bypass operation. Prove the conjectured enumeration\n\n$$a_0=a_1=1,\\qquad a_2=2,",
+      "id": "small-sizes",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  (CioniFerrariSmithPopStack.simples 0).ncard = 1 ∧\n  (CioniFerrariSmithPopStack.simples 1).ncard = 1 ∧\n  (CioniFerrariSmithPopStack.simples 2).ncard = 2 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each nonnegative integer $n$, let $a_n$ be the number of simple permutations of size $n$ that can be sorted into increasing order by two parallel pop stacks with a bypass operation. Prove the conjectured enumeration\n\n$$a_0=a_1=1,\\qquad a_2=2,\\qquad a_n=\\begin{cases}F_{2n-5}-1,&n\\ge 3\\text{ odd},\\\\ F_{2n-5},&n>3\\text{ even}.\\end{cases}$$",
+      "id": "all-sizes-from-three",
+      "lean_fragment": "    ∀ n : ℕ, 3 ≤ n →\n      (CioniFerrariSmithPopStack.simples n).ncard = Nat.fib (2 * n - 5) - n % 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-41013b3bff9a85e0795b499a2439f5c4ffdb1007",
+  "reading": {
+    "en": {
+      "contribution": "The conjecture gives an exact count at every size. For sizes at least three, its Fibonacci index is twice the size minus five, and the count decreases by one at odd sizes.",
+      "credit": "Lapo Cioni, Luca Ferrari and Rebecca Smith give the avoidance characterization in Propositions 8.1 and 8.2 and pose the counting conjecture in §9.2 of arXiv:2503.08285v1. The affirmative formal proof is credited to the separately cited TrureTuring declaration.",
+      "motivation": "The paper characterizes all permutations sortable by two parallel pop stacks with bypass. Counting the simple members asks how many avoiders also have no proper interval of two or more entries at each size.",
+      "statement": "For each nonnegative integer $n$, let $a_n$ be the number of simple permutations of size $n$ that can be sorted into increasing order by two parallel pop stacks with a bypass operation. Prove the conjectured enumeration\n\n$$a_0=a_1=1,\\qquad a_2=2,\\qquad a_n=\\begin{cases}F_{2n-5}-1,&n\\ge 3\\text{ odd},\\\\ F_{2n-5},&n>3\\text{ even}.\\end{cases}$$",
+      "title": "Cioni–Ferrari–Smith conjecture on simple permutations sortable by two parallel pop stacks with bypass"
+    },
+    "zh": {
+      "contribution": "猜想给出每个长度的精确计数。长度至少为三时，斐波那契下标是长度的两倍减五，奇数长度的计数再减一。",
+      "credit": "Lapo Cioni、Luca Ferrari 与 Rebecca Smith 在 arXiv:2503.08285v1 的命题 8.1、8.2 中给出规避刻画，并在第 9.2 节提出计数猜想。另列的 TrureTuring 固定声明给出肯定方向的形式化解答。",
+      "motivation": "原论文以九个禁模式刻画带旁路的两个并行弹出栈可排序的排列类。进一步限制为简单排列，就要在每个长度上计数没有非平凡真区间的规避排列。",
+      "statement": "对每个非负整数 $n$，令 $a_n$ 为长度为 $n$、可由带旁路的两个并行弹出栈排成递增顺序的简单排列的个数。证明如下计数猜想：\n\n$$a_0=a_1=1,\\qquad a_2=2,\\qquad a_n=\\begin{cases}F_{2n-5}-1,&n\\ge 3\\text{ 为奇数},\\\\ F_{2n-5},&n>3\\text{ 为偶数}.\\end{cases}$$",
+      "title": "Cioni–Ferrari–Smith 猜想：带旁路的两个并行弹出栈可排序的简单排列计数"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-015015-962B-CioniFerrariSmithPopStackSimple",
+  "review_scope": {
+    "boundary_cases": "The explicit equations cover sizes zero, one and two. Size three is the first odd case and uses F₁ − 1 = 0. Size four is the first even case and uses F₃ = 2.",
+    "correspondence": {
+      "conclusion": "The proposition asserts counts 1, 1 and 2 at sizes 0, 1 and 2. At every size n at least three it asserts the Fibonacci value at index 2n − 5 minus the parity remainder n mod 2.",
+      "correspondence": "The paper proves that avoiding the nine patterns is equivalent to being sortable by the parallel device. The target counts simple members of this same class and encodes the odd and even cases by the parity remainder.",
+      "definitions": "The target uses one-line permutations of the first n positive integers, classical relative-order containment, and simplicity as absence of any proper interval of length at least two. Its nine-pattern basis is the one in Propositions 8.1 and 8.2.",
+      "hypotheses": "Membership in the counted family requires length n via permutation of List.range’ 1 n, avoidance of every basis pattern, and simplicity. The single size guard 3 ≤ n governs the Fibonacci expression.",
+      "reviewer": "site-review-dth-kZA7wXNtH6c5d6XvvVP__IWcE2SyCSm2YGJLCio",
+      "scope": "The frozen text covers the whole §9.2 enumeration. The nearby A374165 reference concerns the enumeration of all sortable permutations, which the paper gives separately in §8.",
+      "source_statement": "The unnumbered §9.2 conjecture on pp. 27–28 counts simple permutations sortable by two parallel pop stacks with bypass. Both the introductory sentence and the conjecture body specify the parallel device."
+    },
+    "dependencies": "The correspondence uses §2 for permutations and classical avoidance, §4 for Fibonacci indexing, §8 Propositions 8.1 and 8.2 for the sortable class, and the archived proper-interval convention for simplicity. TrureTuring supplies the proof after the proposition has been fixed.",
+    "domains": "Sizes, entries, block starts and lengths are natural numbers. The carrier at fixed size is the finite set of reorderings of 1 through n, with the empty list at size zero.",
+    "nonvacuity": "The counted set is a subset of the finite family of reorderings of a fixed list. The guard admits every natural size from three onward. A zero count at size three is an asserted equality for that size.",
+    "preparer": "site-publication-41013b3bff9a85e0795b499a2439f5c4ffdb1007",
+    "reviewer": "site-review-dth-kZA7wXNtH6c5d6XvvVP__IWcE2SyCSm2YGJLCio",
+    "source_sha256": "9b4483ce693cb858bb635dc31f967bac18ba7133c71f3455e81109ab5d0e37d8",
+    "target_digest": "472bf859cac02b75e96200568ccd272d6ce50f173a1574edffd8c313225ed928"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Lapo Cioni",
+      "Luca Ferrari",
+      "Rebecca Smith"
+    ],
+    "locator": "§9.2, unnumbered Conjecture, printed and PDF pp. 27–28, beginning “Let an be the number of simple permutations of size n”. The statement explicitly specifies two pop stacks in parallel with bypass. The sortable class is established in §8, Propositions 8.1 and 8.2 (pp. 22 and 24).",
+    "path": "README.md",
+    "prior_credit": "Cioni, Ferrari and Smith establish the sortable permutation class in Propositions 8.1 and 8.2 and pose the enumeration conjecture in §9.2 of arXiv:2503.08285v1.",
+    "revision": "41013b3bff9a85e0795b499a2439f5c4ffdb1007",
+    "sha256": "9b4483ce693cb858bb635dc31f967bac18ba7133c71f3455e81109ab5d0e37d8"
+  },
+  "source_digest": "9b4483ce693cb858bb635dc31f967bac18ba7133c71f3455e81109ab5d0e37d8",
+  "sources": {
+    "README.md": {
+      "sha256": "9b4483ce693cb858bb635dc31f967bac18ba7133c71f3455e81109ab5d0e37d8"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Classical pattern containment by an increasing choice of values. -/\ndef CioniFerrariSmithPopStack.Occurs (σ p : List ℕ) : Prop :=\n  ∃ x : ℕ → ℕ,\n    (∀ i, 1 ≤ i → i < σ.length → x i < x (i + 1)) ∧\n    (∀ i, 1 ≤ i → i ≤ σ.length → x i ∈ p) ∧\n    (σ.map x).Sublist p\n\n/-- Forbidden patterns for two parallel pop stacks with bypass. -/\ndef CioniFerrariSmithPopStack.basis : List (List ℕ) :=\n  [[2, 3, 4, 1], [2, 5, 3, 1, 4], [4, 2, 5, 1, 3], [4, 2, 5, 3, 1], [4, 5, 2, 1, 3],\n    [4, 5, 2, 3, 1], [5, 2, 3, 1, 4], [6, 4, 2, 1, 3, 5], [6, 4, 2, 1, 5, 3]]\n\ndef CioniFerrariSmithPopStack.InC (p : List ℕ) : Prop :=\n  ∀ σ ∈ CioniFerrariSmithPopStack.basis, ¬ CioniFerrariSmithPopStack.Occurs σ p\n\n/-- Simplicity excludes proper intervals of two or more entries. -/\ndef CioniFerrariSmithPopStack.IsSimple (p : List ℕ) : Prop :=\n  ∀ i len m, 2 ≤ len → len < p.length → i + len ≤ p.length →\n    ¬ ((p.drop i).take len).Perm (List.range' m len)\n\ndef CioniFerrariSmithPopStack.simples (n : ℕ) : Set (List ℕ) :=\n  {p | p.Perm (List.range' 1 n) ∧ CioniFerrariSmithPopStack.InC p ∧\n    CioniFerrariSmithPopStack.IsSimple p}\n\n/-- Cioni–Ferrari–Smith, arXiv:2503.08285v1, §9.2. -/\ndef wishpool_target_prop : Prop :=\n  (CioniFerrariSmithPopStack.simples 0).ncard = 1 ∧\n  (CioniFerrariSmithPopStack.simples 1).ncard = 1 ∧\n  (CioniFerrariSmithPopStack.simples 2).ncard = 2 ∧\n    ∀ n : ℕ, 3 ≤ n →\n      (CioniFerrariSmithPopStack.simples n).ncard = Nat.fib (2 * n - 5) - n % 2\n",
+    "state": "preparing",
+    "target_digest": "472bf859cac02b75e96200568ccd272d6ce50f173a1574edffd8c313225ed928"
+  },
+  "target_id": "proposition"
+}

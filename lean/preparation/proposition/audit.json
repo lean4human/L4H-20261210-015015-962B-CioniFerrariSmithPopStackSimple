@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For n = 0 the reference list is empty, and its only list permutation is the empty list.",
+      "clause": "permutation-domain",
+      "conclusion": "The set simples n includes only lists satisfying that size condition, simultaneous avoidance, and simplicity.",
+      "definitions": "A permutation of the initial n positive integers is exactly a list permutation of List.range’ 1 n.",
+      "dependencies": "The identification uses the bijection and one-line notation in §2 and the paper’s explicit size-zero count.",
+      "hypotheses": "The range permutation condition gives length n and ensures each permitted value occurs exactly once.",
+      "nonvacuity": "The list permutation condition describes a finite family for every n, so its filtered subset has its usual finite cardinality.",
+      "quantifiers": "The source considers each nonnegative size n, and Lean forms a set of one-line lists at that same n.",
+      "scope_and_credit": "The paper’s domain consists of permutations of distinct values. The frozen target uses that domain at every size.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A list shorter than the forbidden pattern cannot contain the mapped sublist, since mapping preserves the pattern length.",
+      "clause": "classical-containment",
+      "conclusion": "The witness yields an occurrence precisely when an input subsequence has the relative order of the specified pattern.",
+      "definitions": "Mapping each rank to its chosen value preserves relative order. List.Sublist selects the same entries in their original positional order.",
+      "dependencies": "Section 2, pp. 2–3 defines pattern occurrence by order-isomorphism and defines avoidance as absence of an occurrence.",
+      "hypotheses": "Each of the nine patterns is itself a permutation of the ranks from 1 through its length, so every mapped rank is covered by the increasing choice.",
+      "nonvacuity": "Increasing values at the used ranks give distinct representatives. In particular a basis pattern occurs in its own one-line list.",
+      "quantifiers": "For a basis pattern of length k, a witness x selects increasing values at ranks 1 through k and places the mapped pattern in the input list.",
+      "scope_and_credit": "The frozen occurrence test gives the classical containment used by Cioni, Ferrari and Smith for the nine patterns of §8.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The strict upper bound excludes the entire permutation. For lengths zero, one and two there are no eligible blocks.",
+      "clause": "proper-interval-simplicity",
+      "conclusion": "Simplicity holds exactly when no block satisfying those bounds consists of a set of consecutive integer values.",
+      "definitions": "Dropping i entries and taking len gives the contiguous position block. Being a list permutation of List.range’ m len means its values are consecutive.",
+      "dependencies": "The problem archive states the proper-interval convention for the simple permutations named in §9.2. The README makes both interval conditions explicit.",
+      "hypotheses": "The bounds require length at least two, strictly less than the list length, and an endpoint inside the list.",
+      "nonvacuity": "The block condition applies from length three. For example the first two entries of 123 give an eligible block that violates simplicity.",
+      "quantifiers": "Lean examines every zero-based start i, every length len, and every possible first value m of a consecutive value set.",
+      "scope_and_credit": "Cioni, Ferrari and Smith pose the count of simple permutations in §9.2. The archive gives its interval definition and Lean spells out the position and value tests.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Every basis pattern has length at least four. Thus at sizes zero through three avoidance holds for every permutation.",
+      "clause": "sortable-class",
+      "conclusion": "Proposition 8.1 gives sortability only if all nine patterns are avoided. By Proposition 8.2 PSBP sorts every avoider, which gives the converse for the device.",
+      "definitions": "The basis has precisely 2341, 25314, 42513, 42531, 45213, 45231, 52314, 642135 and 642153, in the order printed in §8.",
+      "dependencies": "The machine interpretation relies on the two separate implications in Propositions 8.1 and 8.2 and on classical avoidance from §2.",
+      "hypotheses": "The device has two pop stacks in parallel, with a pop releasing the whole stack and with input entries allowed to go directly to output.",
+      "nonvacuity": "The input 2341 has an occurrence of the first basis pattern and is excluded. Increasing permutations belong to the avoidance class.",
+      "quantifiers": "For each input permutation the predicate ranges over all nine basis patterns and rules out each classical occurrence.",
+      "scope_and_credit": "Cioni, Ferrari and Smith establish the class in §8. The conjecture body applies the count to the simple members of that parallel-with-bypass class.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 3 the subscript is one and at n = 4 it is three. For all guarded n the natural-number subtraction in the subscript is exact.",
+      "clause": "fibonacci-indexing",
+      "conclusion": "The target’s Nat.fib term gives the Fibonacci number at the precise subscript 2n − 5 in each parity branch.",
+      "definitions": "The initial values zero and one and the sum of the previous two values give the standard zero-indexed Fibonacci sequence encoded by Nat.fib.",
+      "dependencies": "Section 4 explicitly gives F₀ = 0 and F₁ = 1 and the recurrence. The target uses the corresponding Mathlib sequence Nat.fib.",
+      "hypotheses": "The displayed recurrence uses j ≥ 0. This is equivalent to the paper’s recurrence for Fibonacci indices at least two.",
+      "nonvacuity": "Every guarded subscript is positive and every Fibonacci number at a positive index is at least one. The odd correction is defined at the first such size.",
+      "quantifiers": "The Fibonacci recurrence is indexed by all nonnegative j, and the frozen formula evaluates Nat.fib at each required index 2n − 5.",
+      "scope_and_credit": "The sequence convention comes from the paper’s §4 and is used with the subscript specified by the authors’ §9.2 conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The lists are the empty list, the singleton list [1], and the two orderings [1, 2] and [2, 1] at size two.",
+      "clause": "small-sizes",
+      "conclusion": "The target gives one simple sortable permutation at size zero, one at size one, and two at size two, as in the conjecture.",
+      "definitions": "Each cardinality is taken over the same set of one-line permutations satisfying avoidance and simplicity at the indicated size.",
+      "dependencies": "The displayed base values come from §9.2 on p. 28. Their domain agrees with the compatibility of the small lists with the frozen predicates.",
+      "hypotheses": "Both structural predicates hold at these sizes because there is neither room for a forbidden pattern nor a proper block of length at least two.",
+      "nonvacuity": "The underlying sets have the indicated members. The explicit small cases are independent of the guard for the Fibonacci formula.",
+      "quantifiers": "The three counts are individual conjuncts for the exact natural sizes zero, one and two.",
+      "scope_and_credit": "These three equations are part of the conjecture posed by Cioni, Ferrari and Smith and are included in the affirmative upstream claim.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 3 the formula yields zero. At n = 4 it yields two. The natural subtraction agrees with the displayed subtraction since the Fibonacci value is at least one.",
+      "clause": "all-sizes-from-three",
+      "conclusion": "The target asserts equality to F at subscript 2n − 5 minus one for odd n and to that same Fibonacci number for even n.",
+      "definitions": "The count is Set.ncard of simple members of the avoidance set. The remainder n % 2 equals one for odd sizes and zero for even sizes.",
+      "dependencies": "The parity encoding uses the natural remainder modulo two. The sortable-class correspondence depends on §8, and §4 fixes the Fibonacci convention.",
+      "hypotheses": "The only size hypothesis for this conjunct is 3 ≤ n. Avoidance and simplicity constrain each counted permutation rather than the size parameter.",
+      "nonvacuity": "There are arbitrarily large natural sizes of both parities within the guard. For each such n the finite set has a well-defined cardinality.",
+      "quantifiers": "The fourth conjunct universally quantifies over natural n with 3 ≤ n. Its odd sizes start at three and its even sizes start at four.",
+      "scope_and_credit": "The finite counts and the guarded universal equality together give the affirmative form of the authors’ §9.2 conjecture. TrureTuring’s result is cited separately as the proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4da394d063c6c5413cd90090837ba33c342cee32f838002b461da7d6e1917731",
+  "repository": "lean4human/L4H-20261210-015015-962B-CioniFerrariSmithPopStackSimple",
+  "reviewer_operation": "site-review-dth-kZA7wXNtH6c5d6XvvVP__IWcE2SyCSm2YGJLCio",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete unnumbered conjecture in §9.2 consists of the counted family of simple permutations sortable by the two parallel pop stacks with bypass, three explicit initial counts, and a parity-dependent Fibonacci count for every larger natural size. The seven clauses account for each component and for the domain, containment, simplicity and Fibonacci definitions that give it meaning. Section 8 proves the equivalence between sortability and the nine-pattern avoidance class, and the archived interval convention specifies simplicity. The fixed Lean proposition contains all of these obligations with the same affirmative equality direction. The §9.2 heading uses “in series” while the introduction to the conjecture and its body both say “in parallel”.",
+  "source_digest": "9b4483ce693cb858bb635dc31f967bac18ba7133c71f3455e81109ab5d0e37d8",
+  "target_id": "proposition"
+}
